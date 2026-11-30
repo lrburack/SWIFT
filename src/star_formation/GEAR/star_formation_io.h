@@ -72,7 +72,7 @@ __attribute__((always_inline)) INLINE static int
 star_formation_write_sparticles(const struct spart *sparts,
                                 struct io_props *list) {
 
-  int num = 5;
+  int num = 6;
   list[0] = io_make_physical_output_field(
       "BirthDensities", FLOAT, 1, UNIT_CONV_DENSITY, 0.f, sparts,
       sf_data.birth_density, /*can convert to comoving=*/0,
@@ -103,7 +103,7 @@ star_formation_write_sparticles(const struct spart *sparts,
 
   list[5] = io_make_output_field(
       "BirthCoordinates", DOUBLE, 3, UNIT_CONV_LENGTH, 1.f, sparts,
-      birth_coordinates,
+      sf_data.birth_coordinates,
       "Coordinates of the star particle at the time of birth (comoving).");
       
 #if defined(CHEMISTRY_GEAR_FVPM_DIFFUSION) || \
